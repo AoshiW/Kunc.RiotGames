@@ -116,15 +116,7 @@ internal static class Base32
         if (bytes.IsEmpty)
             return string.Empty;
         var length = GetCharCount(bytes, options);
-        var base32 = new string('\0', length);
-        unsafe // TODO remove unsafe in .NET 10, from .NET 9 string.Create allow ref struct as arg
-        {
-            fixed (char* ptr = base32)
-            {
-                TryToBase32(bytes, new Span<char>(ptr, length), out _, options);
-                return base32;
-            }
-        }
+        return string.Create(length, bytes, (span, bytes) => TryToBase32(bytes, span, out _, options));
     }
 
     /// <summary>

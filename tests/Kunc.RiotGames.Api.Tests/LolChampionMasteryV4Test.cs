@@ -21,7 +21,7 @@ public class LolChampionMasteryV4Test : ApiBase<TGame.LOL>
     {
         var summoner = GetConfiguration("Summoner").Get<AccountInfo>()!;
 
-        var entry = await Api.LolChampionMasteryV4.GetChampionMasteryByPuuidAsync(summoner.Region, summoner.Puuid, 74);
+        var entry = await Api.LolChampionMasteryV4.GetChampionMasteryByPuuidAsync(summoner.Region, summoner.Puuid, 245);
 
         Assert.IsNotNull(entry);
     }

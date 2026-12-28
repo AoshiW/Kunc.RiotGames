@@ -52,6 +52,9 @@ public abstract class EndpointBase
         },
         cacheOptions, null, cancellationToken).ConfigureAwait(false);
 
+        if (bytes is null || bytes.Length is 0)
+            return default;
+
         try
         {
             return JsonSerializer.Deserialize<T>(bytes, _options.JsonSerializerOptions);
